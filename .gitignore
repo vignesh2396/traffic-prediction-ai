@@ -1,3 +1,6 @@
+# Generated model artifacts (regenerate with: python traffic_train_model.py)
+*.pkl
+
 # Python
 __pycache__/
 *.py[cod]
@@ -11,6 +14,9 @@ ENV/
 
 # Model artifacts
 *.pkl
+.venv/
+venv/
+env/
 
 # Streamlit secrets
 .streamlit/secrets.toml
@@ -23,3 +29,6 @@ ENV/
 *.egg-info/
 dist/
 build/
+# OS / editor noise
+.DS_Store
+Thumbs.db
