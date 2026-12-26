@@ -177,4 +177,4 @@ streamlit run app.py
 ---
 ## License
 
-- **Usage:** Educational prototype for traffic agenting. Adapt and extend for your context.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
