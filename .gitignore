@@ -5,6 +5,15 @@
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# Model artifacts
+*.pkl
 .venv/
 venv/
 env/
@@ -12,6 +21,14 @@ env/
 # Streamlit secrets
 .streamlit/secrets.toml
 
+# Environment variables
+.env
+
+# Distribution / cache
+*.whl
+*.egg-info/
+dist/
+build/
 # OS / editor noise
 .DS_Store
 Thumbs.db
