@@ -25,16 +25,18 @@ This project presents an AI-powered traffic congestion prediction system integra
 
 ```
 traffic-agent/
-├─ app.py                        # The Streamlit app (your code)
+├─ traffic_ai_with_agent.py      # Streamlit app
+├─ traffic_train_model.py        # Training script (regenerates model artifacts)
+├─ traffic_dataset_ibm.csv       # Training dataset
 ├─ requirements.txt              # Python dependencies
-├─ traffic_model.pkl             # Trained model (e.g., XGBoost/GBM)
-├─ traffic_scaler.pkl            # Preprocessing scaler
-├─ traffic_label_encoders.pkl    # Dict with encoders for Date, Time, Weather
+├─ traffic_model.pkl             # Generated: trained model (not committed)
+├─ traffic_scaler.pkl            # Generated: preprocessing scaler (not committed)
+├─ traffic_label_encoders.pkl    # Generated: label encoders (not committed)
 └─ .streamlit/
    └─ secrets.toml               # Optional: Gemini API key storage for Streamlit
 ```
 
-> Note: Ensure the three .pkl files exist and match the training pipeline (same feature order and encoders).
+> Note: The `.pkl` files are generated artifacts and are not tracked in git. Regenerate them with `python traffic_train_model.py` before running the app.
 
 ---
 
@@ -42,7 +44,7 @@ traffic-agent/
 
 - **Python:** 3.9–3.11 recommended.
 - **Google Gemini API key:** Create in Google AI Studio and copy the key.
-- **Model artifacts:** `traffic_model.pkl`, `traffic_scaler.pkl`, `traffic_label_encoders.pkl`.
+- **Model artifacts:** Generated locally (not committed). Run `python traffic_train_model.py` to create `traffic_model.pkl`, `traffic_scaler.pkl`, and `traffic_label_encoders.pkl`.
 
 ---
 
@@ -108,10 +110,18 @@ Choose one of the following methods.
 
 ---
 
+## Generate model artifacts
+
+```bash
+python traffic_train_model.py
+```
+
+This creates `traffic_model.pkl`, `traffic_scaler.pkl`, and `traffic_label_encoders.pkl` in the project root.
+
 ## Run the app
 
 ```bash
-streamlit run app.py
+streamlit run traffic_ai_with_agent.py
 ```
 
 - Open the local URL Streamlit prints (usually http://localhost:8501).
@@ -143,7 +153,7 @@ streamlit run app.py
   ```bash
   pip install --upgrade google-generativeai
   ```
-- **Environment not detected:** Activate the venv before running `streamlit run app.py`.
+- **Environment not detected:** Activate the venv before running `streamlit run traffic_ai_with_agent.py`.
 - **Secrets not picked up:** Confirm `.streamlit/secrets.toml` is in the project root and formatted as TOML.
 
 ---

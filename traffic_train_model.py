@@ -20,8 +20,8 @@ df["Time"] = le_time.fit_transform(df["Time"])
 df["Weather"] = le_weather.fit_transform(df["Weather"])
 
 # 🔍 Ensure Junction_ID is numeric (e.g., 0,1,2...) NOT 'J1','J2'
-if df["Junction_ID"].dtype == object:
-    df["Junction_ID"] = df["Junction_ID"].str.extract(r"(\d+)").astype(int) - 1  # J1 → 0
+if not pd.api.types.is_numeric_dtype(df["Junction_ID"]):
+    df["Junction_ID"] = df["Junction_ID"].astype(str).str.extract(r"(\d+)").astype(int) - 1  # J1 -> 0
 
 # === SELECT FEATURES & LABEL ===
 features = [
